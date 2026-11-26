@@ -46,3 +46,9 @@ Resource exception logs (`*.diskwrites_resource-*.ips`, `*.cpu_resource-*.ips`) 
 ### D. Locale & Profile Behavior
 * **Locale-gated UI:** On `en-IN` (and non-enrolled locales), iOS hides the **Apple Intelligence & Siri** menu and shows only **Siri** (`Settings > Siri`). Do not instruct users to tap toggles that do not exist in their locale—verify `Language` and `Locale` via `lockdown` first.
 * **Unsupervised `.mobileconfig` Scope:** Installing `allowAssistant=false`, `allowGenAI=false`, `allowPredictiveKeyboard=false`, and `allowDiagnosticSubmission=false` persists across OTA updates (stored in `/var/mobile/Library/ConfigurationProfiles/`) and blocks assistant/generative daemons, but core frameworks (`ANECompilerService`, `searchd`, `photoanalysisd`) may still load for third-party apps and Spotlight unless Spotlight `Show Content in Search` is disabled per app.
+
+---
+
+## 4. Android Applicability
+
+Although the majority of this project's hands-on tooling targets iOS (`pymobiledevice3`), the same empirical diagnostic methodology applies directly to **Android** via `adb` (`dumpsys batterystats`, `dumpsys jobscheduler`, `dumpsys deviceidle`, `cmd appops`, and `adb bugreport`) and is equally effective for isolating hidden wakelocks and background indexing loops. See [docs/ANDROID_GUIDE.md](docs/ANDROID_GUIDE.md) for the full Android command reference.
