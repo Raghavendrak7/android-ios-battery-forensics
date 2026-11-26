@@ -52,11 +52,13 @@ Computes elapsed hours, `%/hr`, `mAh/hr`, and exactly which processes started or
 python -m ios_battery_forensics compare audits/audit_before.json audits/audit_after.json
 ```
 
-### 3. Pull & Analyze `.ips` Resource Exceptions
-Flushes pending logs, pulls only `.diskwrites_resource` / `.cpu_resource` logs (skipping 500 MB+ `sysdiagnose` archives), and ranks top `Powerstats` coalition sample consumers:
+### 3. List, Pull & Analyze `.ips` Resource Exceptions
+Flushes pending logs, lists or pulls only matching `.diskwrites_resource` / `.cpu_resource` logs (skipping 500 MB+ `sysdiagnose` archives), ranks top `Powerstats` consumers, or inspects a single app's foreground/background energy block:
 ```bash
+python -m ios_battery_forensics logs list --match "2026-11-26"
 python -m ios_battery_forensics logs pull --match "2026-11-25" --out-dir crashes
 python -m ios_battery_forensics logs analyze crashes/
+python -m ios_battery_forensics logs inspect-app crashes/searchd.ips ather
 ```
 
 ### 4. Generate, Deploy & Verify an AI/ML Restriction Profile
@@ -68,9 +70,9 @@ python -m ios_battery_forensics profile status
 ```
 
 ### 5. Capture a Redacted Lockdown Settings Snapshot
-Dumps device configuration keys (OS build, locale, carrier bundle, Wi-Fi/lockdown settings) while automatically redacting UDID, IMEI, IMSI, ICCID, serial numbers, and MAC addresses:
+Dumps global device configuration keys plus locale (`en-IN`, etc.), battery, Wi-Fi, and accessibility domains while automatically redacting UDID, IMEI, IMSI, ICCID, serial numbers, and MAC addresses:
 ```bash
-python -m ios_battery_forensics snapshot --redact --out-dir audits
+python -m ios_battery_forensics snapshot --domains --redact --out-dir audits
 ```
 
 ---

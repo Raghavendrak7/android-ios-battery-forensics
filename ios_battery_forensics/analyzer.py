@@ -172,3 +172,41 @@ def parse_ips_resource_log(path: Path) -> dict[str, Any]:
         "models_loaded": re.findall(r"^Model:\s+(.+)$", text, re.MULTILINE),
         "top_powerstats": coalition_samples[:10],
     }
+
+
+def extract_powerstats_block(path: Path, process_query: str) -> list[dict[str, Any]]:
+    """Extract detailed Powerstats blocks (Start/End time, Energy, Primary state) for a process."""
+    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    query_lower = process_query.lower()
+    blocks: list[dict[str, Any]] = []
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith("Powerstats for:") and query_lower in lines[i].lower():
+            block_lines: list[str] = [lines[i]]
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("Powerstats for:"):
+                block_lines.append(lines[j])
+                if len(block_lines) >= 35:
+                    break
+                j += 1
+            block_text = "\n".join(block_lines)
+
+            def _field(label: str) -> str | None:
+                m = re.search(rf"^{re.escape(label)}:\s+(.+)$", block_text, re.MULTILINE)
+                return m.group(1).strip() if m else None
+
+            blocks.append({
+                "process": lines[i].split(":", 1)[1].strip(),
+                "bundle_id": _field("Identifier"),
+                "start_time": _field("Start time"),
+                "end_time": _field("End time"),
+                "num_samples": _field("Num samples"),
+                "energy": _field("Energy"),
+                "primary_state": _field("Primary state"),
+                "power_source": _field("Power Source"),
+                "on_behalf_of": _field("On Behalf Of"),
+            })
+            i = j
+        else:
+            i += 1
+    return blocks

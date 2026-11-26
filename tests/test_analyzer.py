@@ -6,7 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ios_battery_forensics.analyzer import compare_audits, flag_processes, parse_ips_resource_log
+from ios_battery_forensics.analyzer import (
+    compare_audits,
+    extract_powerstats_block,
+    flag_processes,
+    parse_ips_resource_log,
+)
 from ios_battery_forensics.device import redact_lockdown_data
 from ios_battery_forensics.profile import build_ai_restriction_profile, write_mobileconfig
 
@@ -65,6 +70,24 @@ Resource Coalition: 104 samples "net.whatsapp.WhatsApp"(1008)
         self.assertEqual(parsed["low_power_mode"], "Enabled")
         self.assertEqual(parsed["top_powerstats"][0]["process"], "Twitter (X)")
         self.assertEqual(parsed["top_powerstats"][0]["samples"], 162)
+
+    def test_extract_powerstats_block(self) -> None:
+        sample = """Powerstats for:   ather-mobile-app-ios
+Identifier:       com.atherenergy.atherMobileApp
+Start time:       2026-11-25 12:19:43.170 +0530
+End time:         2026-11-25 12:33:11.636 +0530
+Num samples:      82 (7%)
+Energy:           7395.62 uWh
+Primary state:    73 samples Frontmost App
+Power Source:     82 samples on Battery, 0 samples on AC
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "sample.ips"
+            p.write_text(sample, encoding="utf-8")
+            blocks = extract_powerstats_block(p, "ather")
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]["energy"], "7395.62 uWh")
+        self.assertIn("Frontmost App", blocks[0]["primary_state"])
 
     def test_redact_lockdown_data(self) -> None:
         raw = {

@@ -6,9 +6,18 @@ This document gives AI coding and diagnostic agents the exact rules, pitfalls, a
 
 ## 1. Core Principles
 
-1. **Empirical Telemetry Only:** Never guess which process drained battery. Always inspect actual `diagnostics battery single`, `processes ps`, `profile list`, and `.ips` resource logs.
-2. **Protect PII:** Never commit raw UDIDs, IMEIs, IMSIs, ICCIDs, serial numbers, or personal device names to git. Always use `snapshot --redact` before sharing lockdown dumps.
-3. **Never Run Heavy Concurrent USB Operations:** Running `crash pull` (especially if a 500 MB `sysdiagnose` matches) concurrently with `processes ps` or `lockdown` can cause `Connection was terminated abruptly`. Run `crash pull --match <regex>` with narrow patterns.
+1. **Use Built-In CLI Commands First (No One-Off Scripts):** Every common diagnostic step is already implemented in `python -m ios_battery_forensics`. Do **not** write ad-hoc inline `python -c` scripts for auditing, diffing, `.ips` parsing, profile management, or lockdown dumps:
+   * `python -m ios_battery_forensics audit --out-dir audits` — Battery telemetry + running process audit
+   * `python -m ios_battery_forensics compare <before.json> <after.json>` — Drain rate (`%/hr`, `mAh/hr`) + process delta
+   * `python -m ios_battery_forensics logs list --match <YYYY-MM-DD>` — Flush and list matching crash/resource logs
+   * `python -m ios_battery_forensics logs pull --match <YYYY-MM-DD> --out-dir crashes` — Pull only matching `.ips` logs
+   * `python -m ios_battery_forensics logs analyze crashes/` — Parse writes, Low Power Mode, `On Behalf Of`, and top `Powerstats`
+   * `python -m ios_battery_forensics logs inspect-app <file.ips> <process>` — Extract `Start/End time`, `Energy`, and `Frontmost` vs `Non-Frontmost` state for one app
+   * `python -m ios_battery_forensics profile {generate,install,status}` — Build, deploy, and verify `.mobileconfig` restrictions
+   * `python -m ios_battery_forensics snapshot --domains --redact --out-dir audits` — Dump global + locale/battery/wifi domains with PII redacted
+2. **Empirical Telemetry Only:** Never guess which process drained battery. Always inspect actual `diagnostics battery single`, `processes ps`, `profile list`, and `.ips` resource logs.
+3. **Protect PII:** Never commit raw UDIDs, IMEIs, IMSIs, ICCIDs, serial numbers, or personal device names to git. Always use `snapshot --redact` before sharing lockdown dumps.
+4. **Never Run Heavy Concurrent USB Operations:** Running `crash pull` (especially if a 500 MB `sysdiagnose` matches) concurrently with `processes ps` or `lockdown` can cause `Connection was terminated abruptly`. Run `crash pull --match <regex>` with narrow patterns.
 
 ---
 
