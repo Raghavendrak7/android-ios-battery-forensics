@@ -2,6 +2,7 @@
 
 Generic USB telemetry, process auditing, `.ips` microstackshot analysis, and configuration profile restriction tooling for diagnosing and eliminating hidden background battery drain on iOS devices via [`pymobiledevice3`](https://github.com/doronz88/pymobiledevice3).
 
+> **Built with Antigravity by Google:** This entire forensic investigation, the automated USB diagnostics, and the generic toolkit in this repository were made possible by **Antigravity by Google**.  
 > **For AI Agents:** See [AGENTS.md](AGENTS.md) for strict diagnostic workflows, `pymobiledevice3` gotchas, `.ips` microstackshot parsing rules, and privacy guardrails.  
 > **Full Case Study:** See [docs/FINDINGS_AND_PROGRESS.md](docs/FINDINGS_AND_PROGRESS.md) for the complete chronological investigation, before/after metrics, and how each infinite loop was eliminated.  
 > **Android Support:** Although the majority of our hands-on investigation focused on **iOS**, the exact same empirical methodology applies to **Android** (`adb dumpsys batterystats`, `jobscheduler`, `deviceidle`, `appops`) and is very helpful there too—see [docs/ANDROID_GUIDE.md](docs/ANDROID_GUIDE.md).

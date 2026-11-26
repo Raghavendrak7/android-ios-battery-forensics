@@ -1,5 +1,7 @@
 # Findings & Progress Report (Nov 21 – Nov 26, 2026)
 
+*Investigation, root-cause log parsing, and tooling built with **Antigravity by Google**.*
+
 ## Device Baseline Profile
 * **Hardware:** iPhone 16 Pro Max (`iPhone17,2`, A18 Pro 3nm N3E, `t8140` / `D94AP`)
 * **OS Transition:** iOS `27.2` (`24B119`) $\rightarrow$ iOS `27.2.1` (`24B156`), Firmware `mBoot-20457.42.5`
