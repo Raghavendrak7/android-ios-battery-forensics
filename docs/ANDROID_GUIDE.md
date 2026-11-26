@@ -1,6 +1,6 @@
 # Android Applicability & Forensic Guide (`adb`)
 
-Although the majority of our hands-on investigation in this repository was conducted on **iOS** (using `pymobiledevice3`), **the exact same empirical forensic methodology is directly applicable to Android devices and is very helpful for isolating hidden Android battery drain.**
+Although the majority of our hands-on investigation in this repository was conducted on **iOS** (using `pymobiledevice3`), **the exact same empirical forensic methodology is directly applicable to Android devices and is very helpful for isolating hidden Android battery drain—with the added advantage that Android can be debugged directly using native `adb` without any Python workarounds.**
 
 Android's user-facing **Settings > Battery** screen has the same limitation as iOS: it summarizes high-level app percentages while hiding kernel wakelocks, `JobScheduler` / `WorkManager` background loops, GMS/Play Services indexing, and modem paging drain.
 
