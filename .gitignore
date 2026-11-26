@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Personal / Device Output Logs (Never commit raw UDIDs, IMEIs, or .ips dumps)
+logs/
+audits/
+crashes/
+backups/
+*.json
+*.ips
+*.tar.gz
+*.log
+*.csv
+*.jsonl
+!tests/fixtures/*.json

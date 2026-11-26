@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ios-battery-forensics"
+version = "0.1.0"
+description = "Generic USB telemetry, process auditing, .ips microstackshot analysis, and restriction profile tooling for iOS battery forensics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "pymobiledevice3>=4.0.0",
+]
+
+[project.scripts]
+ios-battery-forensics = "ios_battery_forensics.cli:main"
