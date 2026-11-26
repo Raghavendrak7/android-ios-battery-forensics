@@ -4,7 +4,7 @@
 * **Hardware:** iPhone 16 Pro Max (`iPhone17,2`, A18 Pro 3nm N3E, `t8140` / `D94AP`)
 * **OS Transition:** iOS `27.2` (`24B119`) $\rightarrow$ iOS `27.2.1` (`24B156`), Firmware `mBoot-20457.42.5`
 * **Battery Hardware Health:** `93.9% – 94.6%` (`4,347 – 4,448 mAh` / `4,630 mAh` design), `367 – 370` cycles
-* **User Baseline Constraints:** ProMotion capped at 60Hz (`Limit Frame Rate`), Always-On Display OFF, cellular locked to LTE, `en-IN` locale, `344` installed user apps.
+* **User Baseline Constraints:** ProMotion capped at 60Hz (`Limit Frame Rate`), Always-On Display OFF, cellular locked to LTE, non-US English locale, `344` installed user apps.
 
 ---
 
@@ -12,12 +12,12 @@
 
 ### Phase 1: Eliminating Infinite CPU Thrashing (`Nov 21 – Nov 22`)
 * **Discovery:** Historical `.ips` logs showed repeated `spotlightknowledged.cpu_resource` spikes (`Nov 6–10`) alongside `JetsamEvent` kills and elevated SoC temperatures (`~36.8 °C`).
-* **Root Cause:** Recursive SQLite indexing loop in `spotlightknowledged` + continuous GPS polling (`Ather`) + MAC randomization DHCP churn (`Private Wi-Fi Address`).
+* **Root Cause:** Recursive SQLite indexing loop in `spotlightknowledged` + continuous GPS polling (third-party companion app) + MAC randomization DHCP churn (`Private Wi-Fi Address`).
 * **Fix Applied:**
   1. Triggered keyboard dictionary reset to break `spotlightknowledged` recursion.
   2. Excluded all `344` user apps from Siri Suggestions.
   3. Disabled Private Wi-Fi Address on home Wi-Fi (locked static MAC).
-  4. Changed Ather location permission to **While Using**.
+  4. Changed the third-party companion app's location permission to **While Using**.
 * **Result:** `spotlightknowledged` remained **0% / completely absent** in every single subsequent audit (`Nov 22–26`), and `JetsamEvent` crashes dropped to **0**.
 
 ---
@@ -28,7 +28,7 @@
 * **Result:**
   * `Nov 23` morning (`06:05`): `96%`, `539` processes, `30.09 °C`, `1,031 mW`.
   * `Nov 23` evening (`18:45`): `40%`, `430` processes (`-109` transient migration daemons unloaded), `30.00 °C`, **0** crash logs.
-  * Confirmed via `lockdown` (`com.apple.international`) that device locale is `en-IN`, meaning Apple Intelligence UI is hidden/inactive by default.
+  * Confirmed via `lockdown` (`com.apple.international`) that device locale is non-US English, meaning Apple Intelligence UI is hidden/inactive by default.
 
 ---
 
@@ -55,6 +55,6 @@
   2. `Client` / Brave Browser (`12:04 – 19:37`): `1,075.42 MB` writes in `JavaScriptCore` / `WebKit`.
   3. `logd` (`09:55 – 16:09`): `1,073.82 MB` writes.
   4. `cfprefsd` (`13:04 – 22:37`): `1,073.75 MB` writes alongside evening `Powerstats` leaders: **Twitter/X (`162` samples)**, **WhatsApp (`104`)**, **Outlook (`98`)**, **Brave (`86`)**.
-  5. **Ather Clarification:** Inspecting the `ather-mobile-app-ios` Powerstats block inside `searchd` proved Ather was **not** a background loop—all `73` primary samples were `Frontmost App` (`12:19 – 12:33`), consuming just **`7.4 mWh`**.
+  5. **Foreground App Clarification:** Inspecting the third-party companion app's Powerstats block inside `searchd` proved it was **not** a background loop—all `73` primary samples were `Frontmost App` (`12:19 – 12:33`), consuming just **`7.4 mWh`**.
 * **Mitigations Applied / Recommended:** Disabled per-app `Show Content in Search` for heavy apps, pruned Brave tabs/sync, and turned off iPhone Analytics & Significant Locations.
 * **Latest Check (`Nov 26 17:09`):** **0** crash logs, **0** `.diskwrites_resource` logs, **0** `.cpu_resource` logs, and **0** `JetsamEvent` logs all day (`0` alerts vs. `5` the day before).

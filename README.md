@@ -58,7 +58,7 @@ Flushes pending logs, lists or pulls only matching `.diskwrites_resource` / `.cp
 python -m ios_battery_forensics logs list --match "2026-11-26"
 python -m ios_battery_forensics logs pull --match "2026-11-25" --out-dir crashes
 python -m ios_battery_forensics logs analyze crashes/
-python -m ios_battery_forensics logs inspect-app crashes/searchd.ips ather
+python -m ios_battery_forensics logs inspect-app crashes/searchd.ips searchd
 ```
 
 ### 4. Generate, Deploy & Verify an AI/ML Restriction Profile

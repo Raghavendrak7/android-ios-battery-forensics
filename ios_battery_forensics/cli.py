@@ -244,7 +244,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_insp = logs_sub.add_parser("inspect-app", help="Extract detailed Powerstats for one process in a .ips file")
     p_insp.add_argument("ips_file", help="Path to a .ips file")
-    p_insp.add_argument("process", help="Process name substring to inspect (e.g. ather)")
+    p_insp.add_argument("process", help="Process name substring to inspect (e.g. searchd)")
     p_insp.set_defaults(func=cmd_logs_inspect_app)
 
     p_prof = sub.add_parser("profile", help="Generate, install, or verify restriction profiles")

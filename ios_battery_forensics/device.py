@@ -10,17 +10,20 @@ from typing import Any
 SENSITIVE_LOCKDOWN_KEYS = {
     "BasebandSerialNumber",
     "ChipSerialNo",
+    "DeviceName",
     "DieID",
     "InternationalMobileEquipmentIdentity",
     "InternationalMobileEquipmentIdentity2",
     "InternationalMobileSubscriberIdentity",
     "IntegratedCircuitCardIdentity",
     "MLBSerialNumber",
+    "PhoneNumber",
     "SerialNumber",
     "UniqueDeviceID",
     "WiFiAddress",
     "BluetoothAddress",
     "EthernetAddress",
+    "WirelessBoardSerialNumber",
 }
 
 
